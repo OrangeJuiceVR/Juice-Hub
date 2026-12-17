@@ -7057,7 +7057,7 @@ exit 0";
                 pageButtonType = 1;
                 buttonOffset = 2;
             }
-            themeType = GetPreferenceInt(textData, 4, 1) - 1;
+            themeType = GetPreferenceInt(textData, 4, 15) - 1;
             Toggle("Change Menu Theme");
             fontCycle = GetPreferenceInt(textData, 5, 1) - 1;
             Toggle("Change Font Type");

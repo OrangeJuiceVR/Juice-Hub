@@ -187,7 +187,7 @@ namespace iiMenu.Menu
             }
             else
             {
-                themeType = 69;
+                themeType = 14;
                 Settings.ChangeMenuTheme(true);
             }
 
@@ -8342,7 +8342,7 @@ jgs \_   _/ |Oo\
             new[] { "v\nv\nv\nv\nv\nv", "ʌ\nʌ\nʌ\nʌ\nʌ\nʌ" }
         };
 
-        public static int themeType = 1;
+        public static int themeType = 15;
         public static bool slowFadeColors;
 
         public static ExtGradient backgroundColor = new ExtGradient
