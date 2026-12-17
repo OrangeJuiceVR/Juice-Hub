@@ -12,7 +12,7 @@ try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::S
 function Fail($msg) { Write-Host "`n$msg" -ForegroundColor Red; Read-Host 'Press Enter to exit'; exit 1 }
 
 Write-Host ''
-Write-Host '  ii Reborn - Installer' -ForegroundColor Yellow
+Write-Host '  Juice Hub - Installer' -ForegroundColor Yellow
 Write-Host '  github.com/iimenu/manifest'
 Write-Host ''
 
@@ -151,13 +151,13 @@ if ($updateInfo.sha256 -notmatch '^[0-9a-fA-F]{64}$') { Fail 'Update manifest co
  $pluginSha256 = $updateInfo.sha256
 
 # -- already up to date? --
- $menuDll = "$gamePath\BepInEx\plugins\ii.Reborn.dll"
+ $menuDll = "$gamePath\BepInEx\plugins\Juice.Hub.dll"
 if (Test-Path $menuDll) {
     $localHash = ''
     try { $localHash = (Get-FileHash -Path $menuDll -Algorithm SHA256).Hash } catch {}
     if ($localHash -eq $pluginSha256) {
         Write-Host ''
-        Write-Host 'ii Reborn is already updated in this folder.' -ForegroundColor Yellow
+        Write-Host 'Juice Hub is already updated in this folder.' -ForegroundColor Yellow
         Write-Host 'Have you installed it but nothing showed up in game? Then this installer is probably'
         Write-Host 'using the wrong game folder!'
         Write-Host ''
@@ -232,8 +232,8 @@ Get-ChildItem -Path "$gamePath\BepInEx\plugins" -Filter 'ii*' -Directory -ErrorA
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
 # -- menu --
-Write-Host 'Downloading ii Reborn...' -ForegroundColor Cyan
- $menuDllPath = "$gamePath\BepInEx\plugins\ii.Reborn.dll"
+Write-Host 'Downloading Juice Hub...' -ForegroundColor Cyan
+ $menuDllPath = "$gamePath\BepInEx\plugins\Juice.Hub.dll"
 try {
     Invoke-WebRequest -UseBasicParsing -Uri $pluginUrl -OutFile $menuDllPath
     $dllHash = (Get-FileHash -Path $menuDllPath -Algorithm SHA256).Hash

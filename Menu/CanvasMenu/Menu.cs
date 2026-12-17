@@ -314,28 +314,28 @@ namespace iiMenu.CanvasMenuUI.Main
             }
 
             try { UpdateRowSlides(dt); }
-            catch (Exception e) { Debug.LogError("[ii Reborn] UpdateRowSlides: " + e); }
+            catch (Exception e) { Debug.LogError("[Juice Hub] UpdateRowSlides: " + e); }
 
             try { UpdatePressFlash(dt); }
-            catch (Exception e) { Debug.LogError("[ii Reborn] UpdatePressFlash: " + e); }
+            catch (Exception e) { Debug.LogError("[Juice Hub] UpdatePressFlash: " + e); }
 
             try { TryHands(); }
-            catch (Exception e) { Debug.LogError("[ii Reborn] TryHands: " + e); }
+            catch (Exception e) { Debug.LogError("[Juice Hub] TryHands: " + e); }
 
             var ms = UnityEngine.InputSystem.Mouse.current;
             if (ms != null && ms.leftButton.wasPressedThisFrame) Click();
 
             try { UpdateLaser(_lHandTx, _laserL, _dotL, true); }
-            catch (Exception e) { Debug.LogError("[ii Reborn] UpdateLaserL: " + e); }
+            catch (Exception e) { Debug.LogError("[Juice Hub] UpdateLaserL: " + e); }
 
             try { UpdateLaser(_rHandTx, _laserR, _dotR, false); }
-            catch (Exception e) { Debug.LogError("[ii Reborn] UpdateLaserR: " + e); }
+            catch (Exception e) { Debug.LogError("[Juice Hub] UpdateLaserR: " + e); }
 
             try { CheckControllerTrigger(); }
-            catch (Exception e) { Debug.LogError("[ii Reborn] CheckControllerTrigger: " + e); }
+            catch (Exception e) { Debug.LogError("[Juice Hub] CheckControllerTrigger: " + e); }
 
             try { RefreshToggles(); }
-            catch (Exception e) { Debug.LogError("[ii Reborn] RefreshToggles: " + e); }
+            catch (Exception e) { Debug.LogError("[Juice Hub] RefreshToggles: " + e); }
         }
 
         void LateUpdate()
@@ -518,7 +518,7 @@ namespace iiMenu.CanvasMenuUI.Main
 
         void BuildMenu()
         {
-            _root = new GameObject("iiRebornMenu");
+            _root = new GameObject("JuiceHubMenu");
             _root.transform.SetParent(null, false);
             DontDestroyOnLoad(_root);
             float bgF = -D * 0.5f;
@@ -1805,7 +1805,7 @@ namespace iiMenu.CanvasMenuUI.Main
             }
 
 RefreshModsPager(pageCount);
-            if (!pagerLogged) { pagerLogged = true; Debug.Log("[ii Reborn] mods pager ready. cat=" + cat + " rows=" + total + " pages=" + pageCount + " root=" + (_modsPagerRoot != null)); }
+            if (!pagerLogged) { pagerLogged = true; Debug.Log("[Juice Hub] mods pager ready. cat=" + cat + " rows=" + total + " pages=" + pageCount + " root=" + (_modsPagerRoot != null)); }
 
             if (animate)
                 KickRowSlide();

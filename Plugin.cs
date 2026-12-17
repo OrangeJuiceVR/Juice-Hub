@@ -1,5 +1,5 @@
 /*
- * ii Reborn
+ * Juice Hub
  * Portions Copyright (C) 2025–2026 Goldentrophy Software
  * Licensed under GNU GPL v3.0-or-later — see LICENSE and NOTICE.
  * This file is part of a derivative work; see NOTICE for attribution
@@ -60,7 +60,7 @@ namespace iiMenu
         private void Awake()
         {
             // Set console title
-            Console.Title = $"ii Reborn // Build {PluginInfo.Version}";
+            Console.Title = $"Juice Hub // Build {PluginInfo.Version}";
             instance = this;
             Application.quitting += OnApplicationQuitting;
 
@@ -74,14 +74,14 @@ namespace iiMenu
 
             LogManager.Log($@"
 {logoLines}
-    ii Reborn  {(PluginInfo.BetaBuild ? "Beta " : "Build")} {PluginInfo.Version}
+    Juice Hub  {(PluginInfo.BetaBuild ? "Beta " : "Build")} {PluginInfo.Version}
     Compiled {PluginInfo.BuildTimestamp}
     
     This program comes with ABSOLUTELY NO WARRANTY;
-    for details see `https://github.com/iimenu/project/GPL/WARRANTY`
+    for details see `https://github.com/OrangeJuiceVR/Juice-Hub/GPL/WARRANTY`
     
     This is free software, and you are welcome to redistribute it under certain conditions;
-    see `https://github.com/iimenu/project/GPL/REDISTRIBUTION` for details.
+    see `https://github.com/OrangeJuiceVR/Juice-Hub/GPL/REDISTRIBUTION` for details.
 ");
 
             MigrateLegacyBaseDirectory();

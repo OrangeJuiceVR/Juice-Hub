@@ -1,5 +1,5 @@
 /*
- * ii Reborn
+ * Juice Hub
  * Portions Copyright (C) 2025–2026 Goldentrophy Software
  * Licensed under GNU GPL v3.0-or-later — see LICENSE and NOTICE.
  * This file is part of a derivative work; see NOTICE for attribution
@@ -172,7 +172,7 @@ namespace iiMenu.Utilities
             })
             {
                 IsBackground = true,
-                Name = $"ii Reborn sound download ({fileName})"
+                Name = $"Juice Hub sound download ({fileName})"
             };
 
             worker.Start();

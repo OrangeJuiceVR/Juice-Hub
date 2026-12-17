@@ -1,5 +1,5 @@
 /*
- * ii Reborn
+ * Juice Hub
  * Copyright (C) 2026 @corgisolutions
  * Licensed under GNU GPL v3.0-or-later — see LICENSE and NOTICE.
  * Do not remove this notice.

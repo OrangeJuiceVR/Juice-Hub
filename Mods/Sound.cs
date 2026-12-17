@@ -1,5 +1,5 @@
 /*
- * ii Reborn
+ * Juice Hub
  * Portions Copyright (C) 2025–2026 Goldentrophy Software
  * Licensed under GNU GPL v3.0-or-later — see LICENSE and NOTICE.
  * This file is part of a derivative work; see NOTICE for attribution
@@ -165,7 +165,7 @@ namespace iiMenu.Mods
                 if (!string.IsNullOrEmpty(gamePath))
                 {
                     dirs.Add(Path.Combine(gamePath, PluginInfo.BaseDirectory));
-                    dirs.Add(Path.Combine(gamePath, "iiReborn"));
+                    dirs.Add(Path.Combine(gamePath, "JuiceHub"));
                     dirs.Add(Path.Combine(gamePath, "BepInEx", "plugins", PluginInfo.BaseDirectory));
                     dirs.Add(Path.Combine(gamePath, "BepInEx", "plugins"));
                     dirs.Add(gamePath);
@@ -173,8 +173,8 @@ namespace iiMenu.Mods
                     string parent = Directory.GetParent(gamePath)?.FullName;
                     if (!string.IsNullOrEmpty(parent))
                     {
-                        dirs.Add(Path.Combine(parent, "Gorilla Tag", "iiReborn"));
-                        dirs.Add(Path.Combine(parent, "GorillaTag", "iiReborn"));
+                        dirs.Add(Path.Combine(parent, "Gorilla Tag", "JuiceHub"));
+                        dirs.Add(Path.Combine(parent, "GorillaTag", "JuiceHub"));
                     }
                 }
             }
@@ -259,7 +259,7 @@ namespace iiMenu.Mods
             string path = FindOstFile(zone);
             if (string.IsNullOrEmpty(path) || !File.Exists(path))
             {
-                NotificationManager.SendNotification($"<color=grey>[</color><color=purple>OLD OST</color><color=grey>]</color> Missing {zone} OST (place OG{zone}OST.mp3 in iiReborn)", 4000);
+                NotificationManager.SendNotification($"<color=grey>[</color><color=purple>OLD OST</color><color=grey>]</color> Missing {zone} OST (place OG{zone}OST.mp3 in JuiceHub)", 4000);
                 isLoadingOst = false;
                 yield break;
             }
@@ -1025,7 +1025,7 @@ namespace iiMenu.Mods
             }
 
             string extraNote = File.Exists(FfmpegExePath) ? "" : " + ffmpeg (~110 MB zip for MP3)";
-            Prompt($"Download yt-dlp.exe ({cachedYtDlpSizeLabel}{extraNote}) to iiReborn/Tools?", StartYtDlpToolsDownload, null, "Yes", "No");
+            Prompt($"Download yt-dlp.exe ({cachedYtDlpSizeLabel}{extraNote}) to JuiceHub/Tools?", StartYtDlpToolsDownload, null, "Yes", "No");
         }
 
         private static void StartYtDlpToolsDownload()
@@ -1047,7 +1047,7 @@ namespace iiMenu.Mods
                 {
                     Directory.CreateDirectory(toolsDir);
                     using HttpClient http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
-                    http.DefaultRequestHeaders.UserAgent.ParseAdd("iiReborn/1.0");
+                    http.DefaultRequestHeaders.UserAgent.ParseAdd("JuiceHub/1.0");
 
                     if (!File.Exists(ytExe))
                     {

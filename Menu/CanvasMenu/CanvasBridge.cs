@@ -13,7 +13,7 @@ namespace iiMenu.Menu
             }
             catch (Exception exception)
             {
-                Debug.LogError("[ii Reborn] menu create failed: " + exception);
+                Debug.LogError("[Juice Hub] menu create failed: " + exception);
             }
         }
 
@@ -30,12 +30,12 @@ namespace iiMenu.Menu
 
             iiMenu.CanvasMenuUI.Plugin.Log.selectedThemeIndex = 0;
 
-            GameObject host = new GameObject("iiRebornMenuHost");
+            GameObject host = new GameObject("JuiceHubMenuHost");
             host.transform.SetParent(null);
 
             host.AddComponent<iiMenu.CanvasMenuUI.Main.Menu>().plugin = iiMenu.CanvasMenuUI.Plugin.Log;
 
-            Debug.Log("[ii Reborn] menu built, open=" + iiMenu.CanvasMenuUI.Main.Menu.Instance.IsOpen);
+            Debug.Log("[Juice Hub] menu built, open=" + iiMenu.CanvasMenuUI.Main.Menu.Instance.IsOpen);
         }
 
         public static void SetOpen(bool open)
@@ -44,7 +44,7 @@ namespace iiMenu.Menu
             {
                 if (iiMenu.CanvasMenuUI.Main.Menu.Instance == null)
                 {
-                    Debug.LogError("[ii Reborn] SetOpen(" + open + ") but no menu instance exists");
+                    Debug.LogError("[Juice Hub] SetOpen(" + open + ") but no menu instance exists");
                     return;
                 }
 
@@ -52,7 +52,7 @@ namespace iiMenu.Menu
             }
             catch (Exception exception)
             {
-                Debug.LogError("[ii Reborn] SetOpen failed: " + exception);
+                Debug.LogError("[Juice Hub] SetOpen failed: " + exception);
             }
         }
 
@@ -67,7 +67,7 @@ namespace iiMenu.Menu
             }
             catch (Exception exception)
             {
-                Debug.LogError("[ii Reborn] Destroy failed: " + exception);
+                Debug.LogError("[Juice Hub] Destroy failed: " + exception);
             }
         }
 
@@ -85,7 +85,7 @@ namespace iiMenu.Menu
             }
             catch (Exception exception)
             {
-                Debug.LogError("[ii Reborn] Tick failed: " + exception);
+                Debug.LogError("[Juice Hub] Tick failed: " + exception);
             }
         }
 

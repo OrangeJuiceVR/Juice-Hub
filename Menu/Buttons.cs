@@ -1,5 +1,5 @@
 /*
- * ii Reborn
+ * Juice Hub
  * Portions Copyright (C) 2025–2026 Goldentrophy Software
  * Licensed under GNU GPL v3.0-or-later — see LICENSE and NOTICE.
  * This file is part of a derivative work; see NOTICE for attribution
@@ -481,7 +481,7 @@ namespace iiMenu.Menu
                 new ButtonInfo { buttonText = "Restart Gorilla Tag", aliases = new[] { "Restart Game", "Restart App" }, method = () => Prompt("Are you sure you want to restart Gorilla Tag?", Important.RestartGame), isTogglable = false, toolTip = "Restarts Gorilla Tag." },
                 new ButtonInfo { buttonText = "Open Gorilla Tag Folder", method = Important.OpenGorillaTagFolder, isTogglable = false, toolTip = "Opens the folder in which your game is located." },
                 new ButtonInfo { buttonText = "Unlock Gamemodes", enableMethod = Important.EnableUnlockGamemodes, disableMethod = Important.DisableUnlockGamemodes, toolTip = "Unlocks Hunt, Paintbrawl, Ambush, FreezeTag, Ghost, and Guardian on the computer."},
-                new ButtonInfo { buttonText = "Discord RPC", aliases = new[] { "Self Tracker", "Rich Presence" }, method = Important.DiscordRPC, disableMethod = Important.DisableDiscordRPC, toolTip = "Gives you a indicator on Discord that you are using ii Reborn." },
+                new ButtonInfo { buttonText = "Discord RPC", aliases = new[] { "Self Tracker", "Rich Presence" }, method = Important.DiscordRPC, disableMethod = Important.DisableDiscordRPC, toolTip = "Gives you a indicator on Discord that you are using Juice Hub." },
                 new ButtonInfo { buttonText = "Mic Mode", overlapText = "Mic Mode <color=grey>[</color><color=green>Default</color><color=grey>]</color>", method =() => Important.CycleMicMode(true), enableMethod =() => Important.CycleMicMode(true), disableMethod =() => Important.CycleMicMode(false), incremental = true, isTogglable = false, toolTip = "Changes your microphone mode. Left/Right or Click to cycle modes." },
                 new ButtonInfo { buttonText = "Fix Audio Stutter", method = Important.FixAudioBug, isTogglable = false, toolTip = "Fixes audio glitches/stuttering, only use this if your audio is broken." },
 
@@ -1703,7 +1703,7 @@ namespace iiMenu.Menu
 
                 new ButtonInfo { buttonText = "Cosmetic Spoof", enableMethod = Fun.TryOnAnywhere, disableMethod = Fun.TryOffAnywhere, toolTip = "Lets you try on cosmetics from anywhere. Enable this mod after wearing the cosmetics." },
                 new ButtonInfo { buttonText = "Cosmetic Browser", method = Fun.CosmeticBrowser, isTogglable = false, toolTip = "Browse through every cosmetic that you can try on and add it to your cart." },
-                new ButtonInfo { buttonText = "Old OST", enableMethod = Sound.EnableOldOst, disableMethod = Sound.DisableOldOst, toolTip = "Plays the old map soundtrack when you join a map that has one. Place files named OG<map>OST.mp3 (e.g. OGForestOST.mp3, OGCanyonOST.mp3) in your iiReborn folder."},
+                new ButtonInfo { buttonText = "Old OST", enableMethod = Sound.EnableOldOst, disableMethod = Sound.DisableOldOst, toolTip = "Plays the old map soundtrack when you join a map that has one. Place files named OG<map>OST.mp3 (e.g. OGForestOST.mp3, OGCanyonOST.mp3) in your JuiceHub folder."},
                 new ButtonInfo { buttonText = "Talk Through Speaker", enableMethod = Fun.EnableTalkThroughSpeaker, disableMethod = Fun.DisableTalkThroughSpeaker, toolTip = "Moves your mic object to the in-world speaker (e.g. in Forest), letting you talk through it."},
                 new ButtonInfo { buttonText = "Auto Spoof Cosmetics", enableMethod = Fun.AutoLoadCosmetics, disableMethod = Fun.NoAutoLoadCosmetics, toolTip = "Automatically spoofs your cosmetics, making you appear with anything you're able to try-on." },
 
@@ -1761,7 +1761,7 @@ namespace iiMenu.Menu
 
             new[] { // Fortnite Emotes
                 new ButtonInfo { buttonText = "Exit Fortnite Emotes", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns you back to the main page."},
-                new ButtonInfo { buttonText = "Download Emotes", method = Managers.EmoteManager.DownloadEmotes, isTogglable = false, toolTip = "Downloads the Fortnite Emotes asset bundle to your iiReborn folder." },
+                new ButtonInfo { buttonText = "Download Emotes", method = Managers.EmoteManager.DownloadEmotes, isTogglable = false, toolTip = "Downloads the Fortnite Emotes asset bundle to your JuiceHub folder." },
                 new ButtonInfo { buttonText = "Stop Emotes", method =() => Managers.EmoteManager.StopEmote(), isTogglable = false, toolTip = "Stops the currently playing emote." },
 new ButtonInfo { buttonText = "Dance Moves", method =() => Managers.EmoteManager.Emote("Dance Moves", "default"), isTogglable = false, toolTip = "Plays the Dance Moves emote." },
 new ButtonInfo { buttonText = "Take The L", method =() => Managers.EmoteManager.Emote("TakeTheL", "takethel"), isTogglable = false, toolTip = "Plays the Take The L emote." },

@@ -1,5 +1,5 @@
 /*
- * ii Reborn
+ * Juice Hub
  * Portions Copyright (C) 2025–2026 Goldentrophy Software
  * Licensed under GNU GPL v3.0-or-later — see LICENSE and NOTICE.
  * This file is part of a derivative work; see NOTICE for attribution
@@ -606,7 +606,7 @@ namespace iiMenu.Menu
 
                 if (animatedTitle && title != null)
                 {
-                    string targetString = doCustomName ? NoRichtextTags(customMenuName) : "ii Reborn";
+                    string targetString = doCustomName ? NoRichtextTags(customMenuName) : "Juice Hub";
                     int length = (int)Mathf.PingPong(Time.time / 0.25f, targetString.Length + 1);
                     title.text = length > 0 ? targetString[..length] : "";
                 }
@@ -2896,7 +2896,7 @@ namespace iiMenu.Menu
                     }
                 }.AddComponent<TextMeshPro>();
                 title.font = activeFont;
-                title.text = translate ? "ii Reborn" : "ii <b>Reborn</b>";
+                title.text = translate ? "Juice Hub" : "ii <b>Reborn</b>";
 
                 if (doCustomName)
                     title.text = customMenuName;
@@ -2938,7 +2938,7 @@ namespace iiMenu.Menu
 
                 if (animatedTitle)
                 {
-                    string targetString = doCustomName ? NoRichtextTags(customMenuName) : "ii Reborn";
+                    string targetString = doCustomName ? NoRichtextTags(customMenuName) : "Juice Hub";
                     int length = (int)Mathf.PingPong(Time.time / 0.25f, targetString.Length);
                     title.text = length > 0 ? targetString[..length] : "";
                 }

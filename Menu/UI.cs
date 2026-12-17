@@ -1,5 +1,5 @@
 /*
- * ii Reborn
+ * Juice Hub
  * Portions Copyright (C) 2025–2026 Goldentrophy Software
  * Licensed under GNU GPL v3.0-or-later — see LICENSE and NOTICE.
  * This file is part of a derivative work; see NOTICE for attribution
@@ -77,10 +77,10 @@ namespace iiMenu.Menu
             WatchControlField(g, true);
             WatchControlField(b, true);
             WatchControlField(textInput, false);
-            textInput.text = "iiReborn";
+            textInput.text = "JuiceHub";
             TMP_Text placeholderText = textInput.placeholder as TMP_Text;
             if (placeholderText != null)
-                placeholderText.text = "iiReborn";
+                placeholderText.text = "JuiceHub";
             LogManager.Log(canvas.Find("ControlUI/QueueButton"));
             canvas.Find("ControlUI/QueueButton").GetComponent<Button>().onClick.AddListener(() =>
             {
@@ -1020,7 +1020,7 @@ namespace iiMenu.Menu
             else
             {
                 if (!File.Exists(hideGUIPath))
-                    File.WriteAllText(hideGUIPath, "Text file generated with ii Reborn");
+                    File.WriteAllText(hideGUIPath, "Text file generated with Juice Hub");
             }
 
             ButtonInfo disableGuiButton = Buttons.GetIndex("Disable GUI");

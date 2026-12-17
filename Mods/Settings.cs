@@ -1,5 +1,5 @@
 /*
- * ii Reborn
+ * Juice Hub
  * Portions Copyright (C) 2025–2026 Goldentrophy Software
  * Licensed under GNU GPL v3.0-or-later — see LICENSE and NOTICE.
  * This file is part of a derivative work; see NOTICE for attribution
@@ -340,7 +340,7 @@ namespace iiMenu.Mods
             string version = PluginInfo.Version;
             if (PluginInfo.BetaBuild) version = "<color=blue>Beta</color> " + version;
             Buttons.AddButton(category, new ButtonInfo { buttonText = "Exit Info Screen", method =() => Toggle("Info Screen"), isTogglable = false, toolTip = "Returns you back to the main page." });
-            Buttons.AddButton(category, new ButtonInfo { buttonText = "DebugMenuName", overlapText = "<color=grey><b>ii Reborn </b></color>" + version, label = true });
+            Buttons.AddButton(category, new ButtonInfo { buttonText = "DebugMenuName", overlapText = "<color=grey><b>Juice Hub </b></color>" + version, label = true });
             Buttons.AddButton(category, new ButtonInfo { buttonText = "DebugColor", overlapText = "Loading...", label = true });
             Buttons.AddButton(category, new ButtonInfo { buttonText = "DebugName", overlapText = "Loading...", label = true });
             Buttons.AddButton(category, new ButtonInfo { buttonText = "DebugId", overlapText = "Loading...", label = true });
@@ -788,7 +788,7 @@ namespace iiMenu.Mods
 
                     string updateScript = @"@echo off
 setlocal
-title ii Reborn
+title Juice Hub
 color 0E
 chcp 65001 >nul
 
@@ -821,26 +821,26 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo Downloading ii Reborn...
-curl -L -f -sS -o ""%TEMP%\ii.Reborn.new.dll"" ""%URL%""
+echo Downloading Juice Hub...
+curl -L -f -sS -o ""%TEMP%\Juice.Hub.new.dll"" ""%URL%""
 if errorlevel 1 (
     echo Download failed, your current menu was not changed.
-    del /f /q ""%TEMP%\ii.Reborn.new.dll"" >nul 2>nul
+    del /f /q ""%TEMP%\Juice.Hub.new.dll"" >nul 2>nul
     exit /b 1
 )
 
 set ""GOT=""
-for /f ""delims="" %%h in ('certutil -hashfile ""%TEMP%\ii.Reborn.new.dll"" SHA256 ^| findstr /r ""^[0-9a-fA-F]*$""') do if not defined GOT set ""GOT=%%h""
+for /f ""delims="" %%h in ('certutil -hashfile ""%TEMP%\Juice.Hub.new.dll"" SHA256 ^| findstr /r ""^[0-9a-fA-F]*$""') do if not defined GOT set ""GOT=%%h""
 if not defined GOT (
     echo Could not verify the download, your current menu was not changed.
-    del /f /q ""%TEMP%\ii.Reborn.new.dll"" >nul 2>nul
+    del /f /q ""%TEMP%\Juice.Hub.new.dll"" >nul 2>nul
     exit /b 1
 )
 if /i not ""%GOT%""==""%EXPECTED%"" (
     echo Download does not match the published hash, your current menu was not changed.
     echo got:      %GOT%
     echo expected: %EXPECTED%
-    del /f /q ""%TEMP%\ii.Reborn.new.dll"" >nul 2>nul
+    del /f /q ""%TEMP%\Juice.Hub.new.dll"" >nul 2>nul
     exit /b 1
 )
 echo Verified.
@@ -854,10 +854,10 @@ if %ERRORLEVEL%==0 (
 )
 
 mkdir ""%PLUGIN_PATH%"" >nul 2>nul
-move /y ""%TEMP%\ii.Reborn.new.dll"" ""%PLUGIN_PATH%\menu-update.tmp"" >nul
+move /y ""%TEMP%\Juice.Hub.new.dll"" ""%PLUGIN_PATH%\menu-update.tmp"" >nul
 if errorlevel 1 (
     echo Install failed, your current menu was not changed.
-    del /f /q ""%TEMP%\ii.Reborn.new.dll"" >nul 2>nul
+    del /f /q ""%TEMP%\Juice.Hub.new.dll"" >nul 2>nul
     exit /b 1
 )
 
@@ -869,7 +869,7 @@ for /d %%D in (""%PLUGIN_PATH%\ii*"") do (
     rmdir /s /q ""%%D""
 )
 
-ren ""%PLUGIN_PATH%\menu-update.tmp"" ""ii.Reborn.dll""
+ren ""%PLUGIN_PATH%\menu-update.tmp"" ""Juice.Hub.dll""
 if errorlevel 1 (
     echo Rename failed, please reinstall the menu manually.
     exit /b 1
@@ -910,7 +910,7 @@ exit";
 "))
                         logoLines += Environment.NewLine + @"echo ""    " + line + @"""";
                     string downloadUrl = string.IsNullOrEmpty(TelemetryClient.UpdateDownloadUrl)
-                        ? "https://github.com/iimenu/project/releases/latest/download/ii.Reborn.dll"
+                        ? "https://github.com/OrangeJuiceVR/Juice-Hub/releases/latest/download/Juice.Hub.dll"
                         : TelemetryClient.UpdateDownloadUrl;
 
                     string updateScript = @"#!/bin/bash
@@ -936,7 +936,7 @@ else
     if [ -z ""$MENU_FILE"" ]; then
         echo ""No menu file found, skipping update.""
     else
-        echo ""Downloading latest release of ii Reborn...""
+        echo ""Downloading latest release of Juice Hub...""
         curl -L -o ""$MENU_FILE"" \
         """ + downloadUrl + @"""
     fi
